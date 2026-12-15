@@ -94,13 +94,14 @@ export const M06 = {
         if (!L.inCar) {
           // Lotus waits by her garage or runs to the car you stop next to
           G.setObjective(car ? 'Stop next to Lotus' : 'Get in a car and pick up Lotus');
-          G.markEntity(L, 'objective', 0xffd54a);
           if (!car) {
             // on foot: show the getaway car, and replace it when the squad has wrecked it
             ctx.lostT = rideLost(G) && !pl.transition && Math.hypot(pp.x - RIDE.x, pp.z - RIDE.z) > 3.4 ? ctx.lostT + dt : 0;
             if (ctx.lostT > 2) { ctx.lostT = 0; freshRide(G); }
             const R = G.dir.getCar('riviera'); if (R && !R.burnt) G.markEntity(R, 'car', 0xffd54a);
           }
+          // the HUD draws the first marker only: the car while on foot, then Lotus
+          G.markEntity(L, 'objective', 0xffd54a);
           const d = Math.hypot(pp.x - L.x, pp.z - L.z);
           if (car && d < 9 && speedOf(car) < 2.5 && pl.seat === 0) {
             const seat = car.seats.findIndex((id, i) => i > 0 && !id);
