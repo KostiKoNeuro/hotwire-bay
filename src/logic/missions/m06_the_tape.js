@@ -18,6 +18,13 @@ function lotus(G) {
   return p;
 }
 function ride(G) { return G.dir.getCar('riviera') || G.dir.car('riviera', 'convertible', RIDE.x, RIDE.z, RIDE.h, { exact: true, color: 0x6a2a5a, clear: 6 }); }
+// 15.12: the offer puts the Riviera out long before the meeting. By then the player may have stolen, wrecked or shoved
+// it away, and the getaway started without a getaway car. Every way into the scene now guarantees a sound car in the bay.
+function freshRide(G) { G.dir.dropCar('riviera'); return ride(G); }
+function rideLost(G) {
+  const r = G.dir.getCar('riviera');
+  return !r || r.burnt || r.onFire || r.sinking || r.health < 35 || Math.hypot(r.x - RIDE.x, r.z - RIDE.z) > 30;
+}
 const lotusIn = (G, v) => { const p = G.dir.get('lotus'); return !!(p && v && p.inCar === v.id); };
 
 export const M06 = {
@@ -40,7 +47,7 @@ export const M06 = {
         const s = G.state, pl = s.player;
         if (pl.inCar) { const v = G.vehById.get(pl.inCar); if (v) G.forceExit(v); }
         if (restore) { G.dir.drop('lotus'); G.dir.dropCar('riviera'); }
-        const L = lotus(G); ride(G);
+        const L = lotus(G); freshRide(G);
         G.teleportPlayer(LOTUS.x + 2.6, LOTUS.z + 0.4, -PI / 2);
         G.dir.pose(L, 'idle', Math.atan2(pl.x - L.x, pl.z - L.z)); // she faces Vega (Astra round 4)
         G.trafficHolds.push({ x: LOTUS.x, z: LOTUS.z, r: 14, until: s.time + 22 });
@@ -61,13 +68,13 @@ export const M06 = {
       id: 'escape', checkpoint: true, objective: 'Get in the car with Lotus',
       setup(G, ctx, restore) {
         if (restore) {
-          G.dir.drop('lotus'); const L = lotus(G); const r = ride(G);
+          G.dir.drop('lotus'); const L = lotus(G); const r = freshRide(G);
           G.teleportPlayer(RIDE.x - 2.4, RIDE.z + 1, PI / 2); void r;
           const pl = G.state.player; G.dir.pose(L, 'idle', Math.atan2(pl.x - L.x, pl.z - L.z));
           squad(G, ctx);
         }
         if (!G.dir.getCar('hit1')) squad(G, ctx);
-        ctx.inT = 0; ctx.board = 0; ctx.t = 0;
+        ctx.inT = 0; ctx.board = 0; ctx.t = 0; ctx.lostT = 0;
         G.help('Get in any car and stop next to Lotus: she gets in.', 'm06how', 6);
       },
       update(G, ctx, dt) {
@@ -88,6 +95,12 @@ export const M06 = {
           // Lotus waits by her garage or runs to the car you stop next to
           G.setObjective(car ? 'Stop next to Lotus' : 'Get in a car and pick up Lotus');
           G.markEntity(L, 'objective', 0xffd54a);
+          if (!car) {
+            // on foot: show the getaway car, and replace it when the squad has wrecked it
+            ctx.lostT = rideLost(G) && !pl.transition && Math.hypot(pp.x - RIDE.x, pp.z - RIDE.z) > 3.4 ? ctx.lostT + dt : 0;
+            if (ctx.lostT > 2) { ctx.lostT = 0; freshRide(G); }
+            const R = G.dir.getCar('riviera'); if (R && !R.burnt) G.markEntity(R, 'car', 0xffd54a);
+          }
           const d = Math.hypot(pp.x - L.x, pp.z - L.z);
           if (car && d < 9 && speedOf(car) < 2.5 && pl.seat === 0) {
             const seat = car.seats.findIndex((id, i) => i > 0 && !id);
