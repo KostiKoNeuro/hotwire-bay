@@ -62,7 +62,7 @@ function boot() {
   const audio = createAudio(game.queries, () => game._G.dir.replayLine(true));
   const view = VIEW({ canvas, cityData, buildOverlay, state: game.state, actions: game.actions, queries: game.queries, bindings: BINDINGS, meters: audio.meters });
   if (flags.mute) audio.setMuted(true);
-  attachInput(game, canvas, { onGesture: () => audio.unlock() });
+  attachInput(game, canvas, { onGesture: () => audio.unlock(), pauseOnUnlock: true });
   window.addEventListener('pointerdown', () => audio.unlock());
 
   const log = [];

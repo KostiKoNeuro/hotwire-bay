@@ -4,12 +4,15 @@ import { KEY_TO_ACTIONS } from '../shared/bindings.js';
 
 export function attachInput(game, canvas, opts = {}) {
   const s = game.state;
+  let freedAt = -1e9; // when the browser took the mouse back
   const onKey = (down) => (e) => {
     // A native confirmation owns Tab, Escape, Enter and Space. Always release held gameplay keys.
     if (s.menu === 'reset' || s.menu === 'exit') {
       if (!down) game.key(e.code, false);
       return;
     }
+    // Esc that has just released the mouse has already opened the pause menu: do not toggle it shut again.
+    if (down && e.code === 'Escape' && s.menu === 'pause' && performance.now() - freedAt < 400) { e.preventDefault(); return; }
     if (e.repeat && down) { if (KEY_TO_ACTIONS[e.code]) e.preventDefault(); return; }
     if (KEY_TO_ACTIONS[e.code]) e.preventDefault();
     if (opts.onGesture) opts.onGesture();
@@ -36,10 +39,21 @@ export function attachInput(game, canvas, opts = {}) {
   canvas.addEventListener('wheel', wh, { passive: true });
   const blur = () => { for (const code of Object.keys(KEY_TO_ACTIONS)) game.key(code, false); game.key('Mouse0', false); game.key('Mouse2', false); };
   window.addEventListener('blur', blur);
-  document.addEventListener('pointerlockchange', () => { if (document.pointerLockElement !== canvas && s.mode === 'play' && s.menu === null && opts.pauseOnUnlock) game.actions.pause(true); });
+  // While the mouse is captured (and in full screen) the browser keeps Esc for itself: it only frees the mouse and the
+  // page never sees the key. So losing the mouse in play IS the pause key. The short delay lets a browser that does
+  // deliver Esc open the menu first.
+  let held = false;
+  const lock = () => {
+    const now = document.pointerLockElement === canvas, lost = held && !now;
+    held = now;
+    if (!lost || !opts.pauseOnUnlock || s.menu !== null) return;
+    freedAt = performance.now();
+    setTimeout(() => { if (document.pointerLockElement !== canvas && s.menu === null && (s.mode === 'play' || s.mode === 'cutscene')) game.actions.pause(true); }, 60);
+  };
+  document.addEventListener('pointerlockchange', lock);
   return () => {
     window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku);
     canvas.removeEventListener('mousedown', md); window.removeEventListener('mouseup', mu);
-    window.removeEventListener('mousemove', mm); window.removeEventListener('blur', blur); canvas.removeEventListener('wheel', wh);
+    window.removeEventListener('mousemove', mm); window.removeEventListener('blur', blur); document.removeEventListener('pointerlockchange', lock); canvas.removeEventListener('wheel', wh);
   };
 }
