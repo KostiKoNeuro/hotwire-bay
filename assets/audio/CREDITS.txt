@@ -1,0 +1,20 @@
+Hotwire Bay - sound credits
+
+Local originals are in audio_src/open/. The game uses short selections with level changes, filters, crossfades, Opus encoding and variable playback speed. In particular, the skid loop was high-pass filtered, looped and normalized. The city recording supplies the downtown street layer. The rain recordings also supply tire spray and the car roof.
+
+| Original | Title and author | Download | License |
+|---|---|---|---|
+| tires_squal_loop.wav | [Car tire squeal skid loop](https://opengameart.org/content/car-tire-squeal-skid-loop) by audible-edge (Tom Haigh), loop edit by qubodup (Iwan Gabovitch) | [WAV](https://opengameart.org/sites/default/files/tires_squal_loop.wav) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| rain_on_window_loop.wav | [Rain on Window Loop](https://opengameart.org/content/rain-on-window-loop) by alxl | [WAV](https://opengameart.org/sites/default/files/rain_on_window_loop.wav) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| generic_car_startengine.wav | [Car engine start 01](https://opengameart.org/content/car-engine-start-01) by looneybits | [WAV](https://opengameart.org/sites/default/files/generic_car_startengine.wav) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| loop_0.wav | [Racing car engine sound loops](https://opengameart.org/content/racing-car-engine-sound-loops) by domasx2 | [WAV](https://opengameart.org/sites/default/files/loop_0.wav) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| busy_cyberworld.ogg | [Scifi City - Ambient Loop](https://opengameart.org/content/scifi-city-ambient-loop) by TinyWorlds | [OGG](https://opengameart.org/sites/default/files/busy_cyberworld.ogg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| amb_rain2.ogg | [AMB Rain Loop 2](https://opengameart.org/content/amb-rain-loop-2) by Kresiek The Furry | [OGG](https://opengameart.org/sites/default/files/amb_rain2.ogg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+
+
+Additional effects and footsteps by Kenney, CC0 1.0
+https://kenney.nl/assets/impact-sounds
+https://kenney.nl/assets/interface-sounds
+
+Voices, music and additional sound design generated for this project
+through kie.ai using ElevenLabs and Suno. See ASSETS_LICENSES.md for details.

@@ -1,0 +1,498 @@
+<!doctype html>
+<!-- Hotwire Bay © 2026 Ботанутый Костя · rating.kostya.app | All rights reserved. See LICENSE for terms and third-party exceptions. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" /><!-- kostya-guard v1 --><script>/*! kostya-guard v1 · © 2026 Ботанутый Костя · All rights reserved · Original: https://rating.kostya.app · See LICENSE */
+(function () {
+  var OK = /^((?:[a-z0-9-]+\.)*kostya\.app|kostikoneuro\.github\.io|localhost|127\.0\.0\.1|\[::1\]|::1|[a-z0-9-]+\.localhost)$/i;
+  function good(h) { return !h || OK.test(h); }
+  function host(u) { try { return u && u !== 'null' ? new URL(u).hostname : ''; } catch (e) { return ''; } }
+  var L = location, bad = !(L.protocol === 'file:' || good(L.hostname));
+  try {
+    var A = L.ancestorOrigins;
+    if (A) for (var i = 0; i < A.length; i++) if (!good(host(A[i]))) bad = true;
+  } catch (e) {}
+  try { if (!bad && window.top !== window && !good(host(document.referrer))) bad = true; } catch (e) {}
+  if (!bad) return;
+  try { window.stop(); } catch (e) {}
+  var ru = /^ru|^uk|^be|^kk/i.test(navigator.language || ''), url = 'https://rating.kostya.app/';
+  var html = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>rating.kostya.app</title></head>' +
+    '<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0f1630;color:#fff;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center">' +
+    '<div style="max-width:520px;padding:32px"><div style="font-size:48px">🎮</div>' +
+    '<h1 style="font-size:26px;margin:12px 0">' + (ru ? 'Оригинал игры — на rating.kostya.app' : 'The original game is on rating.kostya.app') + '</h1>' +
+    '<p style="opacity:.8">' + (ru ? 'Эту игру сделали для канала «Ботанутый Костя». Копировать и перезаливать её на другие сайты нельзя. Играть бесплатно можно на оригинальном сайте.'
+      : 'This game was made for the «Ботанутый Костя» channel. Copying or re-uploading it to other sites is not allowed. Play it for free on the original site.') + '</p>' +
+    '<a href="' + url + '" target="_top" rel="noopener" style="display:inline-block;margin-top:16px;padding:12px 22px;border-radius:12px;background:#ffcc33;color:#0f1630;font-weight:700;text-decoration:none">' +
+    (ru ? 'Играть на rating.kostya.app' : 'Play on rating.kostya.app') + '</a></div></body></html>';
+  function show() { try { document.documentElement.innerHTML = html.replace(/^<!doctype html><html>|<\/html>$/g, ''); } catch (e) { document.write(html); } }
+  show();
+  document.addEventListener('DOMContentLoaded', show);
+  window.addEventListener('load', show);
+  throw new Error('kostya-guard: not allowed on ' + L.hostname);
+})();</script><!-- /kostya-guard -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no"
+    />
+    <title>Hotwire Bay | Golden Goose / Dead Air</title>
+    <link rel="stylesheet" href="assets/game.css" />
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="wash"></div>
+    <div id="hud">
+      <div id="mission">
+        <div class="taskTitle">
+          <svg width="35" height="25" viewBox="0 0 35 25" fill="currentColor" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              d="M2 0H33L35 2V23L33 25H2L0 23V2ZM8 5a5 5 0 0 0 0 10H27A5 5 0 0 0 27 5ZM8 7a3 3 0 1 0 .01 0M27 7a3 3 0 1 0 .01 0M8 18H27L29 23H6Z"
+            />
+          </svg>
+          <strong id="missionName"></strong><span id="segments"></span>
+        </div>
+        <div id="task"><i></i><span id="objective"></span></div>
+      </div>
+      <div id="topright">
+        <div id="wanted">
+          <div id="money"></div>
+          <div id="stars"></div>
+          <div id="wantedText"></div>
+          <div id="evade"><i></i></div>
+          <div id="loadout"><span></span><b></b><small></small></div>
+        </div>
+        <button id="menu" aria-label="Pause game" title="Pause and map">
+          <svg width="18" height="18" viewBox="0 0 18 18">
+            <path stroke="currentColor" stroke-width="5" d="M4 1V17M14 1V17" />
+          </svg>
+        </button>
+      </div>
+      <div id="reticle"><i></i></div>
+      <div id="witness" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            d="M3 2L8 1L11 7L8 10Q10 14 14 16L17 13L23 16L22 21Q21 23 18 22Q6 19 2 7Q1 4 3 2Z"
+          />
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            d="M14 3Q21 3 21 11M13 7Q17 7 17 12"
+          />
+        </svg>
+      </div>
+      <div id="catalog">
+        <strong></strong>
+        <section></section>
+        <footer></footer>
+      </div>
+      <div id="tip"></div>
+      <div id="tuner">
+        <b></b>
+        <div><strong></strong><small></small></div>
+        <span></span>
+      </div>
+      <div id="activity">
+        <header><span></span><b></b></header>
+        <div><strong></strong><span></span><b></b></div>
+        <footer></footer>
+      </div>
+      <div id="lights">
+        <b></b><span><i></i><i></i><i></i></span>
+      </div>
+      <div id="reward"><strong></strong><span></span><b></b></div>
+      <div id="marker"><b></b><i></i></div>
+      <div id="prompt">
+        <div><b id="ekey"></b><span id="promptText"></span></div>
+      </div>
+      <div id="mapBox" role="button" aria-label="Map">
+        <canvas id="radar" width="420" height="420"></canvas>
+        <div id="vitals">
+          <span>+</span><b><i id="life"></i></b><b><i id="armor"></i></b>
+        </div>
+      </div>
+      <div id="turn">
+        <svg width="30" height="32" viewBox="0 0 30 32">
+          <path
+            d="M6 30V17Q6 11 12 11H26M18 3L26 11L18 19"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="4"
+            stroke-linejoin="round"
+          /></svg
+        ><b></b>
+      </div>
+      <div id="locale">
+        <span id="district">Solana Beach</span>
+        <div><i></i><span id="street">Ocean Drive</span></div>
+      </div>
+      <div id="dash">
+        <div id="autoName">Comet GT</div>
+        <div id="speedLine"><strong id="speed">000</strong><span>km/h</span></div>
+        <div id="meters">
+          <div>
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M3 10L6 4H18L21 10V20H17V17H7V20H3ZM6 10H18L16.5 6H7.5ZM6 12V14H9V12ZM15 12V14H18V12Z"
+                fill-rule="evenodd"
+              /></svg
+            ><span><i id="health"></i></span>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24"><path d="M13 1H20L14 9H21L7 24L9.5 14H3Z" /></svg
+            ><span><i id="fuel"></i></span>
+          </div>
+        </div>
+      </div>
+      <div id="middle">
+        <div id="capture">
+          <b>Getting busted</b>
+          <div><i></i></div>
+        </div>
+        <div id="message"><strong></strong><span></span></div>
+        <div id="help"></div>
+      </div>
+      <div id="toasts"></div>
+      <div id="craneFeed" hidden><span>Iron Flats</span></div>
+      <div id="timer"></div>
+      <div id="instruments">
+        <div id="limit"></div>
+        <div id="bars"></div>
+      </div>
+      <div id="missionCard"><b></b><span></span></div>
+      <div id="bigText"><strong></strong><span></span><i></i></div>
+    </div>
+    <div id="cinema">
+      <small id="copyright">© Ботанутый Костя · rating.kostya.app</small>
+      <div id="wordmark">
+        <svg viewBox="0 0 620 391" role="img" aria-labelledby="brandName">
+          <title id="brandName">Hotwire Bay</title>
+          <defs>
+            <linearGradient id="dawn" x2="0" y2="1">
+              <stop stop-color="#fff388" />
+              <stop offset=".48" stop-color="#ff8847" />
+              <stop offset="1" stop-color="#ff2867" />
+            </linearGradient>
+            <linearGradient id="enamel" x2="0" y2="1">
+              <stop stop-color="#fffbdc" />
+              <stop offset=".51" stop-color="#ffec89" />
+              <stop offset="1" stop-color="#ffae21" />
+            </linearGradient>
+            <clipPath id="sundisk"><circle cx="212" cy="167" r="151" /></clipPath>
+            <path
+              id="fan"
+              d="M-5 1Q-54-40-88-8Q-68-60-9-13Q-54-74-92-54Q-51-90-4-21Q-27-77-10-100Q6-65 1-23Q20-74 64-62Q23-52 8-14Q50-54 93-20Q55-35 11-5Q57-16 69 28Q19-4 1 6Q-25 4-44 36Q-46 9-5 1Z"
+            />
+            <path id="glint" d="M0-26L4-4L22 0L4 4L0 26L-4 5L-22 0L-4-4Z" />
+            <text
+              id="hot"
+              x="37"
+              y="238"
+              textLength="531"
+              lengthAdjust="spacingAndGlyphs"
+              style="font: 126px Race; letter-spacing: -0.04em"
+            >
+              HOTWIRE
+            </text>
+            <text
+              id="bay"
+              x="303"
+              y="329"
+              textLength="236"
+              lengthAdjust="spacingAndGlyphs"
+              style="font: 145px Script"
+            >
+              Bay
+            </text>
+          </defs>
+          <g clip-path="url(#sundisk)" fill="url(#dawn)">
+            <path
+              d="M53 12H370V88H53ZM53 91H370V105H53ZM53 110H370V123H53ZM53 129H370V141H53ZM53 149H370V160H53ZM53 169H370V179H53ZM53 190H370V200H53ZM53 210H370V219H53ZM53 230H370V239H53ZM53 250H370V259H53ZM53 270H370V278H53ZM53 290H370V295H53Z"
+            />
+          </g>
+          <g fill="#251332">
+            <path
+              d="M67 218L67 155H92V132H112V154H142V110H155V90H160V110H171V162H208V134H231V148H270V93H283V82H298V93H311V152H338V129H366V213Z"
+            />
+            <path
+              d="M96 213Q111 137 83 81Q122 139 116 213ZM368 198Q375 122 424 54Q387 129 389 198Z"
+            />
+            <use href="#fan" transform="translate(85 81) rotate(-16) scale(.82)" />
+            <use href="#fan" transform="translate(422 58) rotate(14) scale(.94)" />
+            <use href="#fan" transform="translate(361 109) rotate(-12) scale(.5)" />
+          </g>
+          <g transform="rotate(-8 309 205)" stroke-linejoin="round" paint-order="stroke">
+            <path d="M16 177L547 168L510 250L2 264L125 232L5 234L104 206Z" fill="#271434" />
+            <use href="#hot" y="15" stroke="#241332" stroke-width="20" fill="#241332" />
+            <use href="#hot" y="9" fill="#ee235c" />
+            <use href="#hot" stroke="#241332" stroke-width="7" fill="url(#enamel)" />
+            <path d="M40 265L397 254L354 266L88 284L151 272Z" fill="#3affe0" />
+            <path d="M210 352L558 322L497 345L540 345L305 363L346 350Z" fill="#ff316b" />
+            <use href="#bay" y="8" stroke="#211435" stroke-width="16" fill="#211435" />
+            <use href="#bay" stroke="#211435" stroke-width="7" fill="#ff4279" />
+            <use href="#glint" fill="white" transform="translate(551 156) scale(1.24)" />
+            <use href="#glint" fill="white" transform="translate(530 134) scale(.53)" />
+            <use href="#glint" fill="white" transform="translate(106 247) scale(.78)" />
+          </g>
+        </svg>
+        <div id="album"></div>
+      </div>
+      <div class="titles">
+        <h1 id="title"></h1>
+        <span id="chapter"></span>
+      </div>
+      <div id="credits">
+        <div id="role"></div>
+        <div id="creditName"></div>
+        <div id="byline"></div>
+        <div class="spool"><i></i></div>
+      </div>
+      <div id="soundCredit">
+        <a href="https://opengameart.org/content/car-tire-squeal-skid-loop" target="_blank" rel="noopener noreferrer" lang="en">Car tire squeal skid loop</a>
+        <span>audible-edge (Tom Haigh)</span>
+        <span><span id="loopEdit"></span> qubodup (Iwan Gabovitch)</span>
+        <span><a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a> · <span id="modified"></span></span>
+      </div>
+      <div id="caption"><b></b><span></span></div>
+      <div id="airtime"><span>Stunt jump</span><strong></strong><b></b></div>
+      <button id="skip"></button>
+      <button id="start">Start</button>
+      <div id="titleActions" class="systemBar">
+        <div class="language" role="group">
+          <button data-lang="en" lang="en">English</button>
+          <button data-lang="ru" lang="ru">Русский</button>
+        </div>
+        <button id="titleReset" class="resetAction"></button>
+        <button id="titleExit" class="exitAction"></button>
+        <button id="playTitle"><kbd>Enter</kbd><span></span></button>
+      </div>
+    </div>
+    <div id="call">
+      <canvas width="256" height="256" id="portrait"></canvas>
+      <div class="connection">
+        <div>
+          <small id="connection"></small>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M3 2L8 1L11 7L8 10Q10 14 14 16L17 13L23 16L22 21Q21 23 18 22Q6 19 2 7Q1 4 3 2Z"
+            />
+          </svg>
+        </div>
+        <b id="caller"></b>
+        <div id="signal"></div>
+      </div>
+    </div>
+    <div id="touch">
+      <div class="left">
+        <button data-action="left">&#9664;</button><button data-action="right">&#9654;</button>
+      </div>
+      <div class="right">
+        <button data-action="enter"></button><button data-action="jump"></button
+        ><button data-action="sprint"></button><button data-action="back">&#9660;</button
+        ><button data-action="forward">&#9650;</button>
+      </div>
+    </div>
+    <div id="overlay">
+      <div id="pause" class="sheet">
+        <section>
+          <div class="brand">Hotwire <em>Bay</em></div>
+          <div id="missionStatus"></div>
+          <button class="primary" id="resume">Resume</button>
+          <div class="quick">
+            <button id="retry">Retry checkpoint</button>
+            <button id="restart">Restart mission</button>
+            <button id="free">Free ride</button>
+          </div>
+          <div class="tabs">
+            <button id="storyTab" aria-controls="replays">Missions</button>
+            <button id="statsTab" aria-controls="stats">Stats</button>
+            <button id="keysTab" aria-controls="keys">Controls</button>
+            <button id="settingsTab" aria-controls="settings">Settings</button>
+          </div>
+          <div id="replays"></div>
+          <div id="stats" hidden></div>
+          <div id="keys" hidden></div>
+          <div id="settings" hidden></div>
+          <div id="pauseActions" class="systemBar">
+            <div class="language" role="group">
+              <button data-lang="en" lang="en">EN</button>
+              <button data-lang="ru" lang="ru">РУ</button>
+            </div>
+            <button id="pauseReset" class="resetAction"></button>
+            <button id="pauseExit" class="exitAction"></button>
+          </div>
+        </section>
+        <div id="bigMap">
+          <canvas id="map" width="1080" height="1080"></canvas>
+          <div class="legend">
+            <span>▲ Vega</span><span>◆ Objective</span><span>● Police</span><span>⌂ Home</span>
+            <span>◎ Bullseye</span>
+            <span class="mapRace"><i></i>Race</span>
+            <span class="mapJump">▲ Jump</span>
+            <span
+              ><svg viewBox="0 0 16 19" aria-hidden="true">
+                <path fill="currentColor" d="M8 1L14 10A7 7 0 1 1 2 10Z" />
+              </svg>
+              Respray</span
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+    <dialog id="decision" aria-labelledby="decisionTitle" aria-describedby="decisionBody">
+      <div class="tapeLabel">
+        <svg viewBox="0 0 35 25" aria-hidden="true" fill="currentColor">
+          <path fill-rule="evenodd" d="M2 0H33L35 2V23L33 25H2L0 23V2ZM8 5a5 5 0 0 0 0 10H27A5 5 0 0 0 27 5ZM8 7a3 3 0 1 0 .01 0M27 7a3 3 0 1 0 .01 0M8 18H27L29 23H6Z"/>
+        </svg>
+        <span>Hotwire Bay</span><i></i><b id="tapeSide"></b>
+      </div>
+      <h2 id="decisionTitle"></h2>
+      <p id="decisionBody"></p>
+      <div class="choices">
+        <button id="cancelDecision"></button>
+        <button id="confirmReset"></button>
+      </div>
+    </dialog>
+    <div id="loader">
+      <svg viewBox="0 0 200 130" aria-hidden="true">
+        <rect
+          x="3"
+          y="3"
+          width="194"
+          height="124"
+          rx="8"
+          fill="#141129"
+          stroke="#fff1c3"
+          stroke-width="5"
+        />
+        <rect x="13" y="14" width="174" height="79" rx="4" fill="#fff1c3" />
+        <path fill="#ff4565" d="M13 31H187V50H13Z" />
+        <path fill="#ffb525" d="M13 50H187V65H13Z" />
+        <path fill="#41d2c4" d="M13 65H187V80H13Z" />
+        <rect x="31" y="32" width="138" height="46" rx="23" fill="#17152d" />
+        <path stroke="#fff1c3" stroke-width="8" stroke-dasharray="8 5" d="M84 55H116" />
+        <g stroke="#fff1c3" stroke-width="8" stroke-dasharray="6 7" fill="none">
+          <circle cx="54" cy="55" r="12.4" />
+          <circle cx="146" cy="55" r="12.4" />
+        </g>
+        <path stroke="#fff1c3" stroke-width="3" fill="none" d="M31 126L39 101H161L169 126" />
+        <path stroke="#ff4565" stroke-width="5" stroke-dasharray="4 3" d="M71 114H129" />
+      </svg>
+      <div class="brand">Hotwire <em>Bay</em></div>
+      <p id="loadText">Tuning in to 97.6 FM</p>
+    </div>
+    <main id="original" hidden>
+      <!-- A still view across the bay. Reuse the palms and stars from the title logo. -->
+      <svg class="bayline" viewBox="0 0 1280 520" aria-hidden="true">
+        <defs>
+          <pattern id="rooms" width="14" height="13" patternUnits="userSpaceOnUse">
+            <path d="M1 1h6v2H1z" fill="#ffb872"/><path d="M9 8h4v1H9z" fill="#76e3f3"/>
+          </pattern>
+          <g id="coast">
+            <path fill="#502453" d="M0 400V274h72v24h31v-9h40v40h51v-17h43v-34h32v61h36v-41h35v35h32v36h39v-28h29v32h54v-12h25v39Z
+              M742 400v-26h31v-10h24v13h60v-23h36v-45h42v8h24v-34h38v54h47v-30h42v22h77v-36h53v-36h64v143Z"/>
+            <path fill="#211538" d="M0 400V300h92v-49h52v94h39V228h7v-14h12v-8h14v8h13v14h6v118h29v-29h29v43h46v-19h45v38h79v21Z
+              M827 400v-28h63v-42h53v34h14v-19h53v-38h17V210h14v-19h31v19h14v116h15v-66h49v81h40v-32h90v91Z"/>
+            <path fill="url(#rooms)" opacity=".72" d="M96 266h45v58H96zM188 241h43v92h-43zM268 323h21v31h-21zM343 346h36v18h-36z
+              M895 340h46v25h-46zM965 352h39v12h-39zM1034 230h45v68h-45zM1108 278h36v51h-36z"/>
+            <path stroke="#ff6282" stroke-width="3" d="M186 233h46M186 238h46M1106 266h39M1106 272h39"/>
+            <path stroke="#5fe4e5" stroke-width="3" d="M1034 216h45M1034 222h45M1079 222v85M98 258h40"/>
+            <path stroke="#211538" stroke-width="3" d="M1056 197v-61M1051 193v-32M209 208v-36"/>
+            <path stroke="#fff4af" stroke-width="5" d="M1056 136v4M209 172v3"/>
+            <path fill="none" stroke="#29163a" stroke-width="4" d="M344 400q36-29 72 0q36-29 72 0q36-29 72 0M344 385h219M727 399h554"/>
+            <g transform="translate(878 342)" fill="none">
+              <circle r="46" stroke="#251435" stroke-width="5"/>
+              <circle r="46" stroke="#ffdf91" stroke-width="3" stroke-dasharray="3 5.03"/>
+              <path d="M-46 0H46M0-46V46M-33-33 33 33M-33 33 33-33M-42-18 42 18M-42 18 42-18M-18 42 18-42M-18-42 18 42" stroke="#301441" stroke-width="2"/>
+              <path d="M-19 56 0 0 19 56" stroke="#17112d" stroke-width="6"/>
+              <circle r="6" fill="#ffda50"/>
+            </g>
+            <path fill="#15112c" d="M0 400V336h64v-26h59v57h46v-58h40v43h38v-11h29v42h44v-20h35v26h72v7h159v4Z
+              M690 400v-4h110v-6h114v-32h39v25h28v-11h46v-40h40v-15h45v53h44v-35h47v-36h77v101Z"/>
+            <path stroke="#ff6398" stroke-width="3" d="M173 315h33M173 321h33M917 365h34M1071 324h37M1071 330h37"/>
+            <path stroke="#ffcd83" stroke-width="3" stroke-dasharray="5 9" d="M0 394H386M918 391H1280"/>
+          </g>
+        </defs>
+        <g fill="#ffedd0">
+          <use href="#glint" transform="translate(328 152) scale(.38)"/>
+          <use href="#glint" transform="translate(241 87) scale(.2)"/>
+          <use href="#glint" transform="translate(928 82) scale(.34)"/>
+          <use href="#glint" transform="translate(1134 161) scale(.22)"/>
+        </g>
+        <use href="#coast"/>
+        <use href="#coast" transform="translate(0 600) scale(1 -.5)" opacity=".27"/>
+        <path stroke="#ff8795" stroke-width="2" opacity=".8" d="M231 401h800M390 406h207m14 0h182M474 411h89m54 0h113m28 0h115M494 416h202m26 0h41M572 422h116M702 427h21"/>
+        <path stroke="#ffb884" stroke-width="3" stroke-dasharray="15 7 28 11" opacity=".55" d="M150 406h88M163 411h82m625 0h63M854 418h52M1047 406h79M1077 413h60M1041 421h61M1095 429h30"/>
+        <g fill="#100e25">
+          <path d="M0 403Q79 406 188 460L316 508 0 493ZM1280 398Q1180 397 1088 473L1280 503Z"/>
+          <path d="M16 430Q83 303 73 145Q100 295 40 430ZM93 441Q143 344 153 261Q153 352 111 441Z
+            M1265 423Q1183 314 1199 91Q1164 293 1231 423Z"/>
+          <use href="#fan" transform="translate(75 152) rotate(12) scale(1.7)"/>
+          <use href="#fan" transform="translate(154 262) rotate(23) scale(.89)"/>
+          <use href="#fan" transform="translate(1197 103) rotate(-23) scale(1.91)"/>
+        </g>
+      </svg>
+      <div class="originalBrand"></div>
+      <h1>
+        <span id="originalPrompt">The original game is at</span>
+        <a href="https://rating.kostya.app/" target="_blank" rel="noopener noreferrer">rating.kostya.app<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path d="M5 19 19 5M6 5H19V18" fill="none" stroke="currentColor" stroke-width="3.6"/>
+        </svg></a>
+      </h1>
+    </main>
+    <script>
+      // Match the title's language before the bundled fonts finish loading.
+      const query = new URLSearchParams(location.search);
+      let savedLanguage;
+      try {
+        savedLanguage = JSON.parse(localStorage.getItem('hotwirebay.save.v1.settings'))?.lang;
+      } catch { /* storage is optional, including file:// */ }
+      const russian = /^ru/i.test(query.get('lang') || savedLanguage || navigator.language);
+      if (russian) {
+        document.documentElement.lang = 'ru';
+        document.getElementById('loadText').textContent = 'Настраиваемся на 97,6 FM';
+        document.getElementById('originalPrompt').textContent = 'Оригинал игры -';
+      }
+      function showOriginal() {
+        const page = document.getElementById('original');
+        if (!page.hidden) return;
+        page.querySelector('.originalBrand').append(document.querySelector('#wordmark svg'));
+        page.append(document.getElementById('copyright'));
+        document.body.replaceChildren(page);
+        page.hidden = false;
+      }
+
+      // Check the page and its immediate embedder before loading the city or any audio.
+      function approved({ protocol, hostname }, embedder = false) {
+        if (protocol === 'file:') return true;
+        if (protocol !== 'https:' && protocol !== 'http:') return false;
+        return ['kostikoneuro.github.io', 'rating.kostya.app', 'localhost', '127.0.0.1', '[::1]'].includes(hostname)
+          || hostname.endsWith('.localhost')
+          || (embedder && (hostname === 'kostya.app' || hostname === 'www.kostya.app'));
+      }
+      function approvedFrame() {
+        if (window.parent === window) return true;
+        let origin;
+        try { origin = location.ancestorOrigins?.[0]; } catch { /* use referrer below */ }
+        if (!origin || origin === 'null') origin = document.referrer;
+        if (!origin) return true;
+        try { return approved(new URL(origin), true); } catch { return true; }
+      }
+
+      // Font metrics must be available before the first sign atlas is painted, including file://.
+      if (!approved(location) || !approvedFrame()) showOriginal();
+      else Promise.allSettled(Array.from(document.fonts, (face) => face.load())).then(() => {
+        const debug = query.get('view') === 'debug';
+        if (debug) document.body.classList.add('debug');
+        const script = document.createElement('script');
+        script.src = 'assets/game.js';
+        script.onerror = () => {
+          document.getElementById('loadText').textContent = russian ? 'Не удалось загрузить игру' : 'Unable to load the game';
+        };
+        document.body.append(script);
+      });
+    </script>
+  </body>
+</html>

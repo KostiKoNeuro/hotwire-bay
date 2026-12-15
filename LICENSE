@@ -1,0 +1,80 @@
+HOTWIRE BAY — GOLDEN GOOSE / DEAD AIR
+© 2026 Ботанутый Костя (youtube.com/@kosti_neuro). All rights reserved. / Все права защищены.
+Official page / Оригинал игры: https://rating.kostya.app
+
+=====================================================================================================
+РУССКИЙ
+=====================================================================================================
+
+Игра Hotwire Bay (код, город, персонажи, сюжет, тексты, интерфейс, графика, озвучка, музыка и звук, далее «Игра»)
+создана для канала «Ботанутый Костя». Все права на Игру принадлежат ему, кроме сторонних материалов, перечисленных
+ниже: они остаются под своими лицензиями.
+
+Можно:
+- играть в Игру на rating.kostya.app, по ссылкам с этого сайта и локально на своём компьютере;
+- смотреть исходный код, чтобы учиться;
+- показывать Игру в видео и на стримах со ссылкой на оригинал (rating.kostya.app или канал youtube.com/@kosti_neuro).
+
+Нельзя без письменного разрешения автора:
+- копировать Игру или её части и выкладывать их где-либо, в том числе на игровых площадках (Яндекс Игры, Poki,
+  CrazyGames, itch.io, GameDistribution, VK Play, Google Play, App Store, Steam и любые другие), на своих сайтах,
+  в архивах и сборниках игр;
+- продавать Игру, брать за неё деньги, показывать в ней рекламу или зарабатывать на ней иначе;
+- выдавать Игру или её изменённую версию за свою, убирать или менять имя автора, этот файл и надписи об авторстве;
+- обходить или убирать в Игре проверку адреса, на котором она запущена;
+- использовать персонажей, озвучку, музыку и звуки Игры отдельно от неё.
+
+За разрешением: через канал youtube.com/@kosti_neuro.
+
+=====================================================================================================
+ENGLISH
+=====================================================================================================
+
+Hotwire Bay (the code, city, characters, story, texts, interface, graphics, voice acting, music and sound;
+the "Game") was made for the YouTube channel "Ботанутый Костя" (Botanuty Kostya). All rights to the Game belong to
+him, except the third-party materials listed below, which stay under their own licenses.
+
+You may:
+- play the Game on rating.kostya.app, through links from that site, and locally on your own computer;
+- read the source code to learn from it;
+- show the Game in videos and streams with a link to the original (rating.kostya.app or youtube.com/@kosti_neuro).
+
+You may NOT, without the author's written permission:
+- copy the Game or any part of it and publish it anywhere, including game portals (Yandex Games, Poki, CrazyGames,
+  itch.io, GameDistribution, VK Play, Google Play, the App Store, Steam or any other), your own websites, archives
+  and game collections;
+- sell the Game, charge for it, show ads in it or make money from it in any other way;
+- present the Game or a modified version of it as your own, or remove or change the author's name, this file or the
+  copyright notices;
+- bypass or remove the Game's check of the address it runs on;
+- use the Game's characters, voice acting, music or sounds separately from the Game.
+
+For permission, contact the author through youtube.com/@kosti_neuro.
+
+=====================================================================================================
+THIRD-PARTY MATERIALS / СТОРОННИЕ МАТЕРИАЛЫ
+=====================================================================================================
+These keep their own licenses; the restrictions above do not apply to them as such.
+Эти материалы остаются под своими лицензиями; ограничения выше на них самих не распространяются.
+Full list with links / Полный список со ссылками: ASSETS_LICENSES.md in the project.
+
+- three.js r170 — © three.js authors — MIT License (text: assets/fonts/three-license.txt).
+- Fonts / Шрифты: Barlow, Barlow Condensed, Archivo Black, Racing Sans One, Exo 2, Russo One,
+  Caveat, Fira Sans Condensed (via Fontsource) - SIL Open Font License 1.1 (texts: assets/fonts/*-license.txt).
+- Permanent Marker (via Fontsource) - Copyright (c) 2010 by Font Diner, Inc. All rights reserved.
+  Apache License 2.0 (text: assets/fonts/permanent-marker-license.txt).
+- Sounds by Kenney (kenney.nl): Impact Sounds, Interface Sounds — CC0 1.0.
+- OpenGameArt.org sounds:
+  - "Car tire squeal skid loop" by audible-edge (Tom Haigh), loop edit by qubodup (Iwan Gabovitch) — CC BY 3.0
+    (https://creativecommons.org/licenses/by/3.0/), source: https://opengameart.org/content/car-tire-squeal-skid-loop
+    — filtered, looped and normalized for the Game;
+  - "Rain on Window Loop" by alxl; "Car engine start 01" by looneybits; "Racing car engine sound loops" by domasx2;
+    "Scifi City - Ambient Loop" by TinyWorlds; "AMB Rain Loop 2" by Kresiek The Furry — CC0 1.0.
+- Generated for this Game / Сгенерировано для этой Игры через kie.ai: voices (ElevenLabs Eleven v4), sound effects,
+  ambience and music (Suno V6). Made for this project only; not licensed for any other use.
+  Голоса, звуки и музыка сделаны только для этой Игры; использовать их отдельно нельзя.
+
+Everything else in the Game (code, city, models, characters, story, texts) was written for it by the AI models
+Opus 5.5 and Astra 6.3 working for the author, and belongs to the author as stated above.
+Всё остальное (код, город, модели, персонажи, сюжет, тексты) написали для Игры нейросети Opus 5.5 и Astra 6.3
+по заданию автора; права — как указано выше.
