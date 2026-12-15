@@ -4,6 +4,8 @@
 
 **▶ Play:** https://rating.kostya.app/hotwire-bay/play/
 
+**Video:** https://youtu.be/R6s_GLdmG1Q
+
 ![Hotwire Bay](media/cover.jpg)
 
 A sunset city by the ocean: steal cars, outrun the police, take story missions, race, do stunt jumps and listen to the radio. English and Russian, voice acting in both. Made for a computer with a keyboard and mouse.
@@ -18,11 +20,11 @@ A sunset city by the ocean: steal cars, outrun the police, take story missions, 
 
 **▶ Играть:** https://rating.kostya.app/hotwire-bay/play/
 
+**Ролик:** https://youtu.be/R6s_GLdmG1Q
+
 Закатный город у океана: угон машин, погони с полицией, сюжетные миссии, гонки, трюки и радио. Русский и английский язык, озвучка на обоих. Игра сделана под компьютер с клавиатурой и мышью.
 
 **Управление:** WASD ходить и ехать · мышь смотреть · F или E сесть в машину и выйти · пробел прыжок или ручник · Esc пауза.
-
-<!-- video -->
 
 YouTube: https://www.youtube.com/@kosti_neuro · Telegram: https://t.me/kostik_neuro
 
